@@ -1,0 +1,112 @@
+{
+  "face_model": "EfficientNet-B2 (EmotiEffLib, sabit) + 5 BiGRU ortalaması",
+  "best_video_epoch": [
+    3,
+    9,
+    5,
+    18,
+    5
+  ],
+  "fusion_audio_weight": 0.5,
+  "fusion_by_audio_model": {
+    "ilk": {
+      "fusion_audio_weight": 0.5,
+      "masking_threshold": 0.466
+    },
+    "wavlm": {
+      "fusion_audio_weight": 0.5,
+      "masking_threshold": 0.49
+    }
+  },
+  "crop_mode": "face",
+  "split": {
+    "speaker_independent": true,
+    "n_test": 240,
+    "test_actors": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "shared_actors": []
+  },
+  "video_only": {
+    "emotion_acc": 0.7417,
+    "emotion_f1": 0.7345,
+    "threat_acc": 0.7958,
+    "threat_f1": 0.7953,
+    "intensity_acc": 0.6417,
+    "intensity_f1": 0.6314
+  },
+  "audio_clean": {
+    "emotion_acc": 0.5458,
+    "emotion_f1": 0.5278,
+    "threat_acc": 0.7,
+    "threat_f1": 0.697,
+    "intensity_acc": 0.7625,
+    "intensity_f1": 0.7616
+  },
+  "fusion_clean": {
+    "emotion_acc": 0.7875,
+    "emotion_f1": 0.7832,
+    "threat_acc": 0.825,
+    "threat_f1": 0.8261,
+    "intensity_acc": 0.7458,
+    "intensity_f1": 0.7415
+  },
+  "audio_noisy": {
+    "emotion_acc": 0.5708,
+    "emotion_f1": 0.5555,
+    "threat_acc": 0.7167,
+    "threat_f1": 0.7118,
+    "intensity_acc": 0.75,
+    "intensity_f1": 0.7483
+  },
+  "fusion_noisy": {
+    "emotion_acc": 0.7667,
+    "emotion_f1": 0.7637,
+    "threat_acc": 0.825,
+    "threat_f1": 0.8226,
+    "intensity_acc": 0.7292,
+    "intensity_f1": 0.7239
+  },
+  "audio_phone": {
+    "emotion_acc": 0.6083,
+    "emotion_f1": 0.5932,
+    "threat_acc": 0.7375,
+    "threat_f1": 0.736,
+    "intensity_acc": 0.7667,
+    "intensity_f1": 0.7659
+  },
+  "fusion_phone": {
+    "emotion_acc": 0.8,
+    "emotion_f1": 0.792,
+    "threat_acc": 0.8458,
+    "threat_f1": 0.847,
+    "intensity_acc": 0.7458,
+    "intensity_f1": 0.7426
+  },
+  "masking_and_polygraph_eval": {
+    "n_congruent": 240,
+    "n_masked": 128,
+    "masking_roc_auc": 0.919,
+    "masking_threshold": 0.466,
+    "masking_sensitivity": 0.766,
+    "masking_false_alarm_rate": 0.104,
+    "masking_balanced_acc": 0.831,
+    "masking_acc": 0.851,
+    "masking_f1": 0.781,
+    "mean_score_congruent": 0.235,
+    "mean_score_masked": 0.662,
+    "vsa_polygraph_comparison": {
+      "n_low_risk_measured": 80,
+      "n_critical_risk_measured": 61,
+      "low_risk_mean_jitter_pct": 1.64,
+      "critical_risk_mean_jitter_pct": 1.64,
+      "low_risk_mean_shimmer_pct": 9.11,
+      "critical_risk_mean_shimmer_pct": 9.29,
+      "low_risk_mean_vsa_score": 58.33,
+      "critical_risk_mean_vsa_score": 63.37
+    }
+  }
+}

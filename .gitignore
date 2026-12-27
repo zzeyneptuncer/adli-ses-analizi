@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Veri kümeleri ve kayıtlar (lisans / kişisel veri nedeniyle paylaşılmaz)
+archive/
+data/
+
+# Hazır büyük modeller ve yedekler
+models/*
+!models/best_model.pt
+!models/av_link.pt
+!models/face_emotion.pt
+!models/best_video_model.pt
+!models/emotieff/
+yedek_*/
+
+# Vaka çıktıları ve gözetim günlüğü yüklenmez; yalnızca ölçüm sonuçları
+reports/*
+!reports/*.png
+!reports/metrics.json
+!reports/multimodal_metrics.json
+!reports/av_link_metrics.json
+!reports/external_eval_summary.json
+
+graphify-out/
+*.docx
+~$*

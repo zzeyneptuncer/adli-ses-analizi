@@ -1,0 +1,118 @@
+{
+  "model_sha256": "401d54960f7270d4339728cf7f61152133ed16cb9dbb4d23b8be53076f45eb92",
+  "cremad_benchmark": {
+    "dataset": "CREMA-D (GitHub Açık Veri - Hiç Görülmemiş 8 Aktör, Farklı Mikrofon & Cümleler)",
+    "n_recordings": 64,
+    "n_actors": 8,
+    "threat_3class_acc": 0.484,
+    "critical_threat_acc_argmax": 0.75,
+    "threat_3class_f1": 0.49,
+    "alarm_catch_rate": 0.667,
+    "alarm_false_rate": 0.1,
+    "n_critical": 24,
+    "n_not_critical": 40,
+    "happy_correct": 2,
+    "n_happy": 8,
+    "rejected_not_speech": 0,
+    "critical_threat_roc_auc": 0.89,
+    "high_stress_acc": 0.875,
+    "high_stress_f1": 0.774,
+    "high_stress_roc_auc": 0.863,
+    "mean_p_kritik_by_emotion": {
+      "ANG": 0.49,
+      "DIS": 0.036,
+      "FEA": 0.212,
+      "HAP": 0.08,
+      "NEU": 0.053,
+      "SAD": 0.082
+    },
+    "mean_stress_prob_by_emotion": {
+      "ANG": 0.906,
+      "DIS": 0.889,
+      "FEA": 0.894,
+      "HAP": 0.717,
+      "NEU": 0.583,
+      "SAD": 0.711
+    }
+  },
+  "youtube_cases": [
+    {
+      "scenario": "yt_911_emergency",
+      "title": "11-Year-Old’s Prank on 911 Goes Horribly Wrong — Now She’s Charged With a FELONY",
+      "url": "https://www.youtube.com/watch?v=4SRvi1N1ouw",
+      "uploader": "Karen Cam",
+      "report_html": "reports/analiz_yt_911_emergency/rapor.html",
+      "windows_speech": 43,
+      "alarm_windows": 18,
+      "alarm_rate": 0.419,
+      "dominant_emotion": "Öfkeli",
+      "max_stress_prob": 0.939,
+      "mean_stress_prob": 0.546,
+      "threat_distribution": {
+        "Kritik Risk": 20,
+        "Düşük Risk": 12,
+        "Orta Risk": 11
+      },
+      "sha256": "1505978b5e85466e77b57024b46e104749bf2b0b81a74c264b9be482976ffedd",
+      "analysis_seconds": 4.01
+    },
+    {
+      "scenario": "yt_high_stress_argument",
+      "title": "'THIS IS A SHAM!' Prosecutor Storms Out of Courtroom After Heated Argument with Judge",
+      "url": "https://www.youtube.com/watch?v=mot0thp8Fnk",
+      "uploader": "Law&Crime Network",
+      "report_html": "reports/analiz_yt_high_stress_argument/rapor.html",
+      "windows_speech": 42,
+      "alarm_windows": 17,
+      "alarm_rate": 0.405,
+      "dominant_emotion": "İğrenmiş",
+      "max_stress_prob": 0.981,
+      "mean_stress_prob": 0.796,
+      "threat_distribution": {
+        "Orta Risk": 28,
+        "Kritik Risk": 10,
+        "Düşük Risk": 4
+      },
+      "sha256": "45cf2a5d15b0ce3db7c13c1454ccdca5287393b67b48829cebd45f5837ed59ab",
+      "analysis_seconds": 3.79
+    },
+    {
+      "scenario": "yt_calm_control_speech",
+      "title": "Children interrupt BBC News interview - BBC News",
+      "url": "https://www.youtube.com/watch?v=Mh4f9AYRCZY",
+      "uploader": "BBC News",
+      "report_html": "reports/analiz_yt_calm_control_speech/rapor.html",
+      "windows_speech": 42,
+      "alarm_windows": 2,
+      "alarm_rate": 0.048,
+      "dominant_emotion": "İğrenmiş",
+      "max_stress_prob": 0.968,
+      "mean_stress_prob": 0.679,
+      "threat_distribution": {
+        "Orta Risk": 40,
+        "Kritik Risk": 2
+      },
+      "sha256": "729c89ba06f125376d08d9af6a2ae55b968cb7c978bd5a4d533d53873be2fa80",
+      "analysis_seconds": 3.49
+    },
+    {
+      "scenario": "yt_calm_audiobook_control",
+      "title": "LibriVox Fortnightly Poetry - At Home From Church - Read by BG.mp4",
+      "url": "https://www.youtube.com/watch?v=65rPe7kpi4A",
+      "uploader": "The World of Audiobooks",
+      "report_html": "reports/analiz_yt_calm_audiobook_control/rapor.html",
+      "windows_speech": 43,
+      "alarm_windows": 0,
+      "alarm_rate": 0.0,
+      "dominant_emotion": "Sakin",
+      "max_stress_prob": 0.919,
+      "mean_stress_prob": 0.693,
+      "threat_distribution": {
+        "Düşük Risk": 32,
+        "Orta Risk": 11
+      },
+      "sha256": "e749cd7cf47b16ff1a14997457d5e8d6dcb9e23d6242e05c6804ffa866fe302a",
+      "analysis_seconds": 3.53
+    }
+  ]
+}
