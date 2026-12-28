@@ -188,16 +188,21 @@ def show_test_videos() -> None:
         return
 
     ok = lambda a, b: f"{'✅' if a == b else '❌'} {b}"
+    # RAVDESS'te stres etiketi yoktur; oynanan yoğunluk stres göstergesi sayılır. Sakin duyguda bu anlamlı olmadığı için ✅/❌ konmaz.
+    stress = lambda v, r: f"– {is_stressed(r)}" if v.emotion == "Sakin" else ok(v.stress, is_stressed(r))
     rows = [{"Video": test_videos[n].label,
              "Gerçek duygu": test_videos[n].emotion, "Duygu tahmini": ok(test_videos[n].emotion, r["fusion"]["fused_emotion"]),
              "Gerçek tehdit": test_videos[n].threat, "Tehdit tahmini": ok(test_videos[n].threat, r["fusion"]["fused_threat"]),
-             "Gerçek stres": test_videos[n].stress, "Stres tahmini": ok(test_videos[n].stress, is_stressed(r))}
+             "Oynanan yoğunluk": "Güçlü" if test_videos[n].strong else "Normal", "Stres tahmini": stress(test_videos[n], r)}
             for n, r in results.items()]
     st.subheader("Sonuçlar")
     st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
     hits = [sum(r[k].startswith("✅") for r in rows) for k in ("Duygu tahmini", "Tehdit tahmini", "Stres tahmini")]
-    st.caption(f"{len(rows)} videoda doğru: duygu {hits[0]}, tehdit {hits[1]}, stres {hits[2]}. "
+    judged = sum(not r["Stres tahmini"].startswith("–") for r in rows)
+    st.caption(f"Doğru: duygu {hits[0]}/{len(rows)}, tehdit {hits[1]}/{len(rows)}" + (f", stres {hits[2]}/{judged}. " if judged else ". ") +
                "Birkaç video genel başarıyı göstermez; onun için **Eğitim ve Başarım** sekmesine bakın.")
+    st.caption("Veri kümesinde stres etiketi yoktur: oyuncunun duyguyu normal mi güçlü mü oynadığı yazar. Güçlü oynanan kayıt "
+               "yüksek stres göstergesi sayılır. Sakin duyguda bu anlamlı olmadığı için doğru/yanlış işareti konmaz (–).")
 
     for n, res in results.items():
         v, fus = test_videos[n], res["fusion"]
@@ -390,7 +395,8 @@ def show_test_performance() -> None:
     c = st.columns(3)
     for col, k, title in zip(c, ("threat", "emotion", "stress"), ("Tehdit (3 sınıf)", "Duygu (8 sınıf)", "Stres (2 sınıf)")):
         col.metric(title, pct(d["fused"][f"{k}_acc"]), f"F1 {pct(d['fused'][f'{k}_f1'])}", delta_color="off", delta_arrow="off")
-    st.caption("Büyük sayı doğruluktur: listedeki videoların kaçta kaçının doğru bilindiği.")
+    st.caption("Büyük sayı doğruluktur: listedeki videoların kaçta kaçının doğru bilindiği. "
+               "Stres, oynanan yoğunluğa (normal / güçlü) göre ve sakin videolar dahil ölçülmüştür.")
     st.dataframe(pd.DataFrame([
         {"Kullanılan": name, "Tehdit doğruluğu": pct(d[p]["threat_acc"]), "Tehdit F1": pct(d[p]["threat_f1"]),
          "Duygu doğruluğu": pct(d[p]["emotion_acc"]), "Duygu F1": pct(d[p]["emotion_f1"]),

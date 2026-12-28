@@ -90,3 +90,15 @@ def test_report_for_a_test_video_is_logged_once(panel):
     next(b for b in at.button if b.label == "Rapor oluştur").click().run()
     assert not at.exception, [e.value for e in at.exception]
     assert len(_records()) == 1 and any("SHA-256 özeti aynı" in s.value for s in at.success)
+
+
+@pytest.mark.skipif(not (MODEL.exists() and VIDEOS), reason="eğitilmiş model veya test videoları yok")
+def test_calm_videos_get_no_stress_verdict(panel):
+    calm = next(v for v in VIDEOS if v.emotion == "Sakin" and v.strong)
+    angry = next(v for v in VIDEOS if v.emotion == "Öfkeli" and v.strong)
+    at = AppTest.from_file(str(C.ROOT / "app.py"), default_timeout=300).run()
+    next(m for m in at.multiselect if m.label.startswith("Videolar")).set_value([calm.name, angry.name]).run()
+    assert not at.exception, [e.value for e in at.exception]
+    table = next(d.value for d in at.dataframe if "Oynanan yoğunluk" in d.value.columns)
+    assert list(table["Oynanan yoğunluk"]) == ["Güçlü", "Güçlü"]
+    assert table["Stres tahmini"][0].startswith("–") and table["Stres tahmini"][1][0] in "✅❌"
