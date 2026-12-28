@@ -5,9 +5,10 @@
 Ses delillerinde **duygu / tehdit seviyesi** (Senaryo A – acil çağrı) ve **stres yoğunluğu** (Senaryo B – ifade/sorgu)
 tahmini yapar, sonucu **SHA-256 delil doğrulaması** ve **zaman damgalı adli rapor** ile sunar. Üç ayrı model vardır:
 
-1. **Ses modeli (varsayılan):** ECAPA-TDNN benzeri ağ + prosodik MLP. Panelde deneysel seçenek olarak
-   **WavLM-base-plus** (sabit ses temeli + RAVDESS ile eğitilen 5 küçük sınıflandırıcının ortalaması) da seçilebilir.
-   WavLM aynı stüdyo kayıtlarında daha doğru, ama farklı kayıtlarda çok daha fazla yanlış alarm verdiği için varsayılan değildir.
+1. **Ses modeli:** Panelde **WavLM-base-plus** (hazır, ağırlıkları sabit) + RAVDESS ile eğitilen 5 küçük sınıflandırıcının
+   ortalaması kullanılır. Baştan sona bu projede eğitilen **ilk ses modeli** (ECAPA-TDNN benzeri ağ + prosodik MLP) karşılaştırma için
+   korunur; WavLM dosyaları yoksa ve panelde dosya yükleme açılırsa o kullanılır. WavLM, RAVDESS'in yeni kişilerinde daha doğru,
+   farklı mikrofonla kaydedilmiş seslerde ise daha zayıftır.
 2. **Yüz ifadesi modeli:** EfficientNet-B2 (hazır, ağırlıkları sabit) + RAVDESS ile eğitilen 5 BiGRU'nun ortalaması; ses modeliyle
    birleştirilir. Hazır kısım EmotiEffLib'in `enet_b2_8.onnx` dosyasıdır (github.com/sb-ai-lab/EmotiEffLib, Apache-2.0); yazarları
    onu VGGFace2 ve **AffectNet** ile eğitmiştir. Bu projede AffectNet verisi indirilmedi ve kullanılmadı, yalnızca hazır ağırlıklar kullanıldı.
@@ -22,6 +23,15 @@ tahmini yapar, sonucu **SHA-256 delil doğrulaması** ve **zaman damgalı adli r
 - **Konuşmacıdan Bağımsız Bölme:** Varsayılan `actor` modunda 21-24 numaralı aktörler yalnızca testte, 19-20 yalnızca doğrulamada kullanılır; şarkı kayıtları da yalnızca eğitim aktörlerinden alınır. `--split-mode stratified` kayıt bazlı böler: aynı aktörler eğitimde de bulunduğu için sonuçları yeni kişilere **genellenemez**.
 - **Delil Kimliği ve Gözetim Zinciri:** SHA-256, dönüştürmeden önce yüklenen orijinal dosyadan alınır; türetilen WAV ayrıca kaydedilir. Günlükteki her kayıt bir öncekinin özetini taşır, araya ekleme ve değiştirme fark edilir. Sondan silme, ancak rapordaki zincir özetiyle karşılaştırılarak anlaşılır.
 
+## Paneldeki Test Videoları
+Panel yalnızca test kümesini gösterir: eğitimde hiç kullanılmayan 21–24 numaralı aktörlerin 240 videosu. Seçilen videolar
+kendiliğinden analiz edilir; gerçek etiket ile tahmin yan yana gösterilir. Model seçimi sorulmaz: test kümesinde en başarılı
+birleşim olan **WavLM + EfficientNet-B2** kullanılır (WavLM dosyaları yoksa ilk ses modeli).
+Eğitilen sınıflandırıcılar (`models/wavlm_heads.pt`) depodadır; hazır WavLM temeli büyük olduğu için depoda yoktur, huggingface.co/microsoft/wavlm-base-plus
+adresinden `models/wavlm-base-plus/` altına indirilmelidir. 240 videonun panel akışıyla ölçümü:
+`python -m src.eval_test_videos`. Dosya yükleme, hazır ses ve YouTube seçenekleri kapalıdır; `src/config.py` içinde
+`PANEL_ALL_SOURCES = True` yapılınca (veya `archive/` yoksa) görünür ve bu kaynaklarda ilk ses modeli kullanılır.
+
 ## Test Sonuçları
 Bütün sonuçlar konuşmacıdan bağımsızdır: test edilen kişiler eğitimde hiç bulunmaz.
 
@@ -33,23 +43,31 @@ Bütün sonuçlar konuşmacıdan bağımsızdır: test edilen kişiler eğitimde
 | İlk yüz modeli (MobileNetV3), 5 model | %64.3 ± 4.2 | %48.0 ± 5.1 | %67.1 ± 5.6 | – |
 | **Yeni yüz modeli (EfficientNet-B2), 5 model** | **%80.8 ± 4.7** | **%72.9 ± 4.9** | **%68.1 ± 6.4** | – |
 | İlk ses + ilk yüz (temiz ses) | %76.3 ± 4.2 | %64.1 ± 7.2 | %76.6 ± 6.4 | – |
-| **İlk ses + yeni yüz (temiz ses, paneldeki)** | **%83.5 ± 3.0** | **%76.9 ± 3.9** | **%76.7 ± 7.6** | – |
-| WavLM + ilk yüz (temiz ses) | %84.3 ± 4.2 | %77.7 ± 6.9 | %79.2 ± 5.1 | – |
-| WavLM + yeni yüz (temiz ses) | %88.5 ± 3.9 | %84.1 ± 4.4 | %78.4 ± 6.9 | – |
+| İlk ses + yeni yüz (temiz ses) | %83.5 ± 3.0 | %76.9 ± 3.9 | %76.7 ± 7.6 | – |
+| WavLM + ilk yüz (temiz ses) | %84.9 ± 3.8 | %78.4 ± 6.3 | %79.5 ± 4.9 | – |
+| **WavLM + yeni yüz (temiz ses, paneldeki)** | **%88.5 ± 4.1** | **%84.0 ± 4.3** | **%78.5 ± 6.3** | – |
 
 Yeni yüz modeli tehdit ve duyguda açıkça daha iyidir; stres F1 farkı sapmanın çok altındadır, yani streste iyileşme yoktur.
 Yüz modelleri yalnızca RAVDESS'in stüdyo videolarında ölçüldü, farklı bir video kümesinde denenmedi.
 
 Çapraz ölçümde birleştirme ağırlığı ve alarm eşikleri her grubun kendi doğrulama aktörlerinde seçildi
-(`python -m src.cross_validate`, `python -m src.train_wavlm`).
+(`python -m src.cross_validate`, `python -m src.train_wavlm`, birleşimler: `python -m src.eval_wavlm_face`).
 
 ### Kurulu modeller, asıl bölme (eğitim 1-18, doğrulama 19-20, test 21-24; n=720)
-| Test koşulu | İlk model: Duygu | Tehdit | Stres F1 | WavLM (deneysel): Duygu | Tehdit | Stres F1 |
+| Test koşulu | İlk model: Duygu | Tehdit | Stres F1 | WavLM: Duygu | Tehdit | Stres F1 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Genel** | **%57.5** | **%71.8** | **%75.9** | %75.4 | %85.1 | %74.5 |
 | Temiz | %54.6 | %70.0 | %76.2 | %73.3 | %85.0 | %75.8 |
 | Gürültülü | %57.1 | %71.7 | %74.8 | %78.8 | %86.7 | %71.9 |
 | Telefon hattı | %60.8 | %73.8 | %76.6 | %74.2 | %83.8 | %75.8 |
+
+**Paneldeki birleşim (WavLM + EfficientNet-B2), panelin kendi akışıyla 240 test videosu** (`reports/test_videos_metrics.json`):
+
+| | Duygu | Duygu F1 | Tehdit | Tehdit F1 | Stres | Stres F1 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Yalnız ses | %78.8 | %77.8 | %85.4 | %85.6 | %74.6 | %74.4 |
+| Yalnız yüz | %74.2 | %73.5 | %79.6 | %79.5 | %64.2 | %63.1 |
+| **Ses + yüz** | **%86.7** | **%87.2** | **%88.3** | **%88.4** | **%74.6** | **%74.2** |
 
 Yüz ve ses + yüz, ilk ses modeliyle (temiz ses, n=240):
 
@@ -58,7 +76,7 @@ Yüz ve ses + yüz, ilk ses modeliyle (temiz ses, n=240):
 | Yalnız ilk yüz modeli | %48.3 | %71.2 | %60.0 |
 | **Yalnız yeni yüz modeli** | **%74.2** | **%79.6** | **%63.1** |
 | İlk ses + ilk yüz | %61.3 | %77.5 | %77.8 |
-| **İlk ses + yeni yüz (paneldeki)** | **%78.8** | **%82.5** | **%74.2** |
+| **İlk ses + yeni yüz** | **%78.8** | **%82.5** | **%74.2** |
 
 Bu 4 aktörde stres F1 düştü; 24 aktörlü ölçümde ise ilk ve yeni yüz modeli streste aynı düzeydedir (%76.6 ve %76.7).
 Doğrulamada seçilen ses ağırlığı iki ses modelinde de 0.5'tir; uyuşmazlık eşiği ilk ses modeli için 0.466, WavLM için 0.490.
@@ -99,14 +117,14 @@ CREMA-D alarm oranları tamamen bağımsız bir ölçüm sayılmamalıdır.
 
 | Ses modeli | Tehdit doğruluğu | Tehdit F1 | Kritik tehdit ROC-AUC | Alarm yakalama | Yanlış alarm | Stres doğruluğu | Stres F1 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **İlk model (varsayılan)** | **%48.4** | **%49.0** | **0.890** | **%66.7** | **%10.0** | **%87.5** | **%77.4** |
+| **İlk model** | **%48.4** | **%49.0** | **0.890** | **%66.7** | **%10.0** | **%87.5** | **%77.4** |
 | WavLM | %43.8 | %41.8 | 0.717 | %58.3 | %35.0 | %51.8 | %44.9 |
 
 **Önemli:** WavLM, RAVDESS'in yeni kişilerinde çok daha iyi; ama farklı mikrofon ve kişilerle kaydedilmiş CREMA-D'de
 ilk modelden kötü. RAVDESS'in bütün kayıtları aynı stüdyoda alındığı için WavLM sınıflandırıcısı bu kayıt koşuluna
 uyum sağlamış olabilir. YouTube'daki sakin BBC röportajında alarm oranı ilk modelde %4.8 (eski eşik ve pencere
 pencere kararla %40.5), WavLM'de %83'tür; sesli kitap kontrolünde ilk modelde %0.
-Gerçek kayıtlar için daha dengeli olduğu için panelde ilk model varsayılandır. WavLM'in raporları `reports/wavlm/` altındadır.
+Panel yalnızca RAVDESS test videolarını gösterdiği için WavLM kullanır; dosya yükleme açılırsa daha dengeli olan ilk modele döner. WavLM'in raporları `reports/wavlm/` altındadır.
 
 ### Denenip kullanılmayan iyileştirmeler
 | Yöntem | 24 aktör, tehdit | CREMA-D, tehdit | Neden kullanılmadı |
@@ -121,7 +139,8 @@ WavLM'in kendi sayılarından geliyor: prosodik bilgi çıkarılınca kritik teh
 ### Yüz-ses duygu uyuşmazlığı
 Uyuşmazlık, yüzden ve sesten okunan duyguların birbirini tutmadığını gösterir. **Yalan veya gizleme tespiti değildir.**
 Test çiftleri aynı aktörün farklı kayıtlarından yapay olarak birleştirildi: ROC-AUC 0.919; doğrulamada seçilen 0.466
-eşiğinde yakalama %76.6, yanlış alarm %10.4 (ilk yüz modeliyle: 0.878, %67.2, %13.8).
+eşiğinde yakalama %76.6, yanlış alarm %10.4 (ilk yüz modeliyle: 0.878, %67.2, %13.8). Paneldeki WavLM birleşiminde
+ROC-AUC 0.953; 0.490 eşiğinde yakalama %85.2, yanlış alarm %5.8.
 
 ### Ses-Yüz Bağ Modeli (24 aktör, 6 grup ortalaması)
 | Durum | Temiz | Telefon | Gürültülü |
@@ -147,7 +166,7 @@ olacak biçimde seçilir. Gürültülü seste yanlış alarm yine de bu sınır�
 - **Yüz bulucu:** Görüntü modeli OpenCV 4'ün bulduğu yüz kutusuyla eğitildi. OpenCV 5 bu yüz bulucuyu içermez; `requirements.txt`
   bu yüzden 4.14 sürümüne sabitlidir, yükseltmeyin. Model yalnızca önden çekilmiş, düz fonlu stüdyo videolarında ölçüldü. Yüz kutusu bir kez bulunur ve
   bütün karelerde aynı yer kesilir; yan dönmüş, hareketli veya kalabalık sahnelerde sonuç güvenilir sayılmamalıdır.
-- **Hız:** 30 sn'lik kayıt ilk modelle bu bilgisayarda yaklaşık 4-5 sn'de, WavLM ile yaklaşık 11 sn'de analiz edilir (hedef 3 sn).
+- **Hız:** 30 sn'lik kayıt bu bilgisayarda ilk modelle 1.1-2.1 sn'de, WavLM ile 8.5-12.1 sn'de analiz edildi (hedef 3 sn; model yükleme hariç).
 - **Konuşma bulunamazsa** (veya yüz bulunamazsa) çok kipli analiz tahmin üretmez.
 
 ## Klasör Yapısı
@@ -175,6 +194,7 @@ adli-ses-analizi/
 │   ├── wavlm_features.py, train_wavlm.py, install_wavlm.py  # WavLM ses modeli
 │   ├── install_face.py    # yeni yüz modelinin (EfficientNet-B2 + BiGRU) eğitimi ve kurulumu
 │   ├── av_link.py, train_av_link.py, cross_validate.py     # Ses-Yüz Bağ Modeli, 24 aktörle çapraz ölçüm
+│   ├── test_videos.py, eval_test_videos.py, eval_wavlm_face.py  # paneldeki test videoları ve ölçümleri
 │   ├── polygraph.py       # ses titreşimi ölçümleri (deneysel)
 │   ├── external_media.py, fetch_external_samples.py, external_eval.py  # dış kayıtlar ve dış ölçüm
 │   ├── analyze.py, report.py, make_demo.py  # Hafta 8-10
@@ -193,12 +213,14 @@ pip install -r requirements.txt
 ## Çalıştırma Sırası
 ```powershell
 python -m src.prepare_data --workers 4     # etiketleme + gürültü/telefon + hibrit öznitelik
-python -m src.train --epochs 35            # ilk ses modeli (varsayılan)
+python -m src.train --epochs 35            # ilk ses modeli
 python -m src.train_video_and_fusion       # ilk yüz modeli
 python -m src.install_face                 # yeni yüz modeli (models/emotieff/enet_b2_8.onnx gerekir)
 python -m src.train_wavlm --extract        # WavLM öznitelikleri (models/wavlm-base-plus gerekir)
-python -m src.install_wavlm                # isteğe bağlı WavLM ses modeli (raporlar: reports/wavlm/)
+python -m src.install_wavlm                # paneldeki WavLM ses modeli (raporlar: reports/wavlm/)
 python -m src.train_av_link --prepare      # Ses-Yüz Bağ Modeli: 24 aktörle ölçüm ve models/av_link.pt
+python -m src.eval_wavlm_face              # paneldeki birleşimin 24 aktörlü ölçümü
+python -m src.eval_test_videos             # 240 test videosu, panel akışıyla
 python -m src.external_eval                # dış ölçüm (kayıtlar: python -m src.fetch_external_samples)
 python -m src.make_demo --actor 22 --phone # yaklaşık 30 sn'lik çağrı simülasyonu
 python -m src.analyze data/demo/demo_ifade_actor22_phone.wav --case DOSYA-2026-001

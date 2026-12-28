@@ -93,4 +93,7 @@ FACE_EMOTION_PATH = MODELS_DIR / "face_emotion.pt"           # onun üstünde e�
 AV_LINK_PATH = MODELS_DIR / "av_link.pt"
 LINK_MAX_FALSE_ALARM = 0.10      # gerçek kayıtlarda doğrulama kümesinde izin verilen en yüksek yanlış alarm
 
+# --- Panel ------------------------------------------------------------------------
+PANEL_ALL_SOURCES = False   # True: dosya yükleme, hazır ses kayıtları ve YouTube seçenekleri de görünür
+
 SEED = 42

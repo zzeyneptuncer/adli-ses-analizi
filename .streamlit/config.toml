@@ -1,3 +1,6 @@
 # Panel sifresizdir; yalnizca bu bilgisayardan erisilebilsin.
 [server]
 address = "localhost"
+
+[client]
+toolbarMode = "viewer"

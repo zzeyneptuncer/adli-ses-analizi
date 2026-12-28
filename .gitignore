@@ -12,6 +12,7 @@ models/*
 !models/av_link.pt
 !models/face_emotion.pt
 !models/best_video_model.pt
+!models/wavlm_heads.pt
 !models/emotieff/
 yedek_*/
 
@@ -19,6 +20,8 @@ yedek_*/
 reports/*
 !reports/*.png
 !reports/metrics.json
+!reports/test_videos_metrics.json
+!reports/wavlm_face_metrics.json
 !reports/multimodal_metrics.json
 !reports/av_link_metrics.json
 !reports/external_eval_summary.json

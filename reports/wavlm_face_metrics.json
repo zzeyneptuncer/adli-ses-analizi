@@ -1,0 +1,294 @@
+{
+  "cross_validation": {
+    "ilk": {
+      "emotion_acc": {
+        "mean": 0.5806,
+        "std": 0.0732
+      },
+      "emotion_f1": {
+        "mean": 0.5684,
+        "std": 0.0758
+      },
+      "threat_acc": {
+        "mean": 0.7167,
+        "std": 0.0459
+      },
+      "threat_f1": {
+        "mean": 0.7141,
+        "std": 0.0482
+      },
+      "intensity_acc": {
+        "mean": 0.7639,
+        "std": 0.0483
+      },
+      "intensity_f1": {
+        "mean": 0.7577,
+        "std": 0.0563
+      }
+    },
+    "wavlm": {
+      "emotion_acc": {
+        "mean": 0.7535,
+        "std": 0.0712
+      },
+      "emotion_f1": {
+        "mean": 0.7448,
+        "std": 0.0735
+      },
+      "threat_acc": {
+        "mean": 0.8278,
+        "std": 0.0412
+      },
+      "threat_f1": {
+        "mean": 0.8276,
+        "std": 0.0435
+      },
+      "intensity_acc": {
+        "mean": 0.7958,
+        "std": 0.0397
+      },
+      "intensity_f1": {
+        "mean": 0.7917,
+        "std": 0.0451
+      }
+    },
+    "mobilenet": {
+      "emotion_acc": {
+        "mean": 0.4799,
+        "std": 0.0513
+      },
+      "emotion_f1": {
+        "mean": 0.4662,
+        "std": 0.053
+      },
+      "threat_acc": {
+        "mean": 0.6431,
+        "std": 0.0417
+      },
+      "threat_f1": {
+        "mean": 0.6367,
+        "std": 0.0489
+      },
+      "intensity_acc": {
+        "mean": 0.6722,
+        "std": 0.0555
+      },
+      "intensity_f1": {
+        "mean": 0.6707,
+        "std": 0.0563
+      }
+    },
+    "efficientnet": {
+      "emotion_acc": {
+        "mean": 0.7292,
+        "std": 0.0491
+      },
+      "emotion_f1": {
+        "mean": 0.7192,
+        "std": 0.054
+      },
+      "threat_acc": {
+        "mean": 0.8083,
+        "std": 0.0472
+      },
+      "threat_f1": {
+        "mean": 0.8074,
+        "std": 0.0485
+      },
+      "intensity_acc": {
+        "mean": 0.6875,
+        "std": 0.058
+      },
+      "intensity_f1": {
+        "mean": 0.6806,
+        "std": 0.064
+      }
+    },
+    "ilk+mobilenet": {
+      "emotion_acc": {
+        "mean": 0.641,
+        "std": 0.0722
+      },
+      "emotion_f1": {
+        "mean": 0.6316,
+        "std": 0.0698
+      },
+      "threat_acc": {
+        "mean": 0.7632,
+        "std": 0.042
+      },
+      "threat_f1": {
+        "mean": 0.7602,
+        "std": 0.0455
+      },
+      "intensity_acc": {
+        "mean": 0.7736,
+        "std": 0.0517
+      },
+      "intensity_f1": {
+        "mean": 0.7664,
+        "std": 0.0639
+      }
+    },
+    "ilk+efficientnet": {
+      "emotion_acc": {
+        "mean": 0.7694,
+        "std": 0.0388
+      },
+      "emotion_f1": {
+        "mean": 0.764,
+        "std": 0.041
+      },
+      "threat_acc": {
+        "mean": 0.8347,
+        "std": 0.0301
+      },
+      "threat_f1": {
+        "mean": 0.8339,
+        "std": 0.0319
+      },
+      "intensity_acc": {
+        "mean": 0.7757,
+        "std": 0.0614
+      },
+      "intensity_f1": {
+        "mean": 0.7672,
+        "std": 0.0764
+      }
+    },
+    "wavlm+mobilenet": {
+      "emotion_acc": {
+        "mean": 0.784,
+        "std": 0.0631
+      },
+      "emotion_f1": {
+        "mean": 0.7766,
+        "std": 0.0621
+      },
+      "threat_acc": {
+        "mean": 0.8486,
+        "std": 0.0377
+      },
+      "threat_f1": {
+        "mean": 0.8487,
+        "std": 0.0402
+      },
+      "intensity_acc": {
+        "mean": 0.8,
+        "std": 0.0412
+      },
+      "intensity_f1": {
+        "mean": 0.795,
+        "std": 0.0487
+      }
+    },
+    "wavlm+efficientnet": {
+      "emotion_acc": {
+        "mean": 0.8396,
+        "std": 0.0427
+      },
+      "emotion_f1": {
+        "mean": 0.8346,
+        "std": 0.0406
+      },
+      "threat_acc": {
+        "mean": 0.8854,
+        "std": 0.0414
+      },
+      "threat_f1": {
+        "mean": 0.8847,
+        "std": 0.0426
+      },
+      "intensity_acc": {
+        "mean": 0.7924,
+        "std": 0.0512
+      },
+      "intensity_f1": {
+        "mean": 0.7854,
+        "std": 0.0631
+      }
+    }
+  },
+  "test_actors_21_24": {
+    "fusion_audio_weight": 0.5,
+    "video_only": {
+      "emotion_acc": 0.7417,
+      "emotion_f1": 0.7345,
+      "threat_acc": 0.7958,
+      "threat_f1": 0.7953,
+      "intensity_acc": 0.6417,
+      "intensity_f1": 0.6314
+    },
+    "audio_clean": {
+      "emotion_acc": 0.7333,
+      "emotion_f1": 0.7156,
+      "threat_acc": 0.85,
+      "threat_f1": 0.8506,
+      "intensity_acc": 0.7583,
+      "intensity_f1": 0.7575
+    },
+    "fusion_clean": {
+      "emotion_acc": 0.8417,
+      "emotion_f1": 0.8416,
+      "threat_acc": 0.875,
+      "threat_f1": 0.876,
+      "intensity_acc": 0.775,
+      "intensity_f1": 0.7714
+    },
+    "audio_noisy": {
+      "emotion_acc": 0.7875,
+      "emotion_f1": 0.7754,
+      "threat_acc": 0.8667,
+      "threat_f1": 0.8667,
+      "intensity_acc": 0.7208,
+      "intensity_f1": 0.7194
+    },
+    "fusion_noisy": {
+      "emotion_acc": 0.8625,
+      "emotion_f1": 0.8676,
+      "threat_acc": 0.8875,
+      "threat_f1": 0.8889,
+      "intensity_acc": 0.7708,
+      "intensity_f1": 0.7679
+    },
+    "audio_phone": {
+      "emotion_acc": 0.7417,
+      "emotion_f1": 0.7253,
+      "threat_acc": 0.8375,
+      "threat_f1": 0.8399,
+      "intensity_acc": 0.7583,
+      "intensity_f1": 0.7577
+    },
+    "fusion_phone": {
+      "emotion_acc": 0.8417,
+      "emotion_f1": 0.8404,
+      "threat_acc": 0.8542,
+      "threat_f1": 0.8536,
+      "intensity_acc": 0.7625,
+      "intensity_f1": 0.7603
+    },
+    "mismatch": {
+      "n_congruent": 240,
+      "n_masked": 128,
+      "masking_roc_auc": 0.953,
+      "masking_threshold": 0.49,
+      "masking_sensitivity": 0.852,
+      "masking_false_alarm_rate": 0.058,
+      "masking_balanced_acc": 0.897,
+      "masking_acc": 0.91,
+      "masking_f1": 0.869,
+      "mean_score_congruent": 0.208,
+      "mean_score_masked": 0.729,
+      "vsa_polygraph_comparison": {
+        "n_low_risk_measured": 80,
+        "n_critical_risk_measured": 61,
+        "low_risk_mean_jitter_pct": 1.64,
+        "critical_risk_mean_jitter_pct": 1.64,
+        "low_risk_mean_shimmer_pct": 9.11,
+        "critical_risk_mean_shimmer_pct": 9.29,
+        "low_risk_mean_vsa_score": 58.33,
+        "critical_risk_mean_vsa_score": 63.37
+      }
+    }
+  }
+}
